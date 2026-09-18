@@ -1,5 +1,7 @@
 # terraform-xo
 
+[![built by arpatek](.assets/badge.svg)](https://arpatek.dev)
+
 Provision and manage virtual machines on XCP-ng using Terraform and the Xen Orchestra (XO) API.  
 This project provides a repeatable, infrastructure-as-code approach to deploying VMs with cloud-init on a self-hosted hypervisor.
 
