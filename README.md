@@ -16,7 +16,7 @@ Included features:
 - cloud-init YAML templating
 - Customizable CPU, memory, and disk allocation
 - Multi-VM provisioning via `count`
-- User setup with password hash
+- User setup with a password hash for sudo and key-only SSH
 - Post-deploy package install and system snapshot via [snaputil](https://codeberg.org/arpatek/snaputil)
 
 ---
@@ -51,7 +51,8 @@ vi terraform.tfvars
 
 Replace the placeholder values with your actual:
 - `xo_token`: XO API token (from the XO UI)
-- `user_password_hash`: SHA-512 hash generated via `openssl passwd -6`
+- `user_password_hash`: SHA-512 hash generated via `openssl passwd -6`, used by sudo and the console
+- `ssh_public_key`: the public key the VM user logs in with; password SSH is disabled
 - `xo_url`: Your XO server’s WebSocket URL (e.g. `ws://192.168.1.100`)
 - `xo_template`: Name or UUID of your XO cloud-init enabled template
 - `vm_description`: Optional VM description in XO
@@ -122,8 +123,8 @@ To avoid overprovisioning:
 
 ### SSH not working
 
-- Ensure `ssh_pwauth: true` is set in cloud-init.
-- Confirm the created user matches `vm_user` and has a valid password hash.
+- SSH accepts keys only (`ssh_pwauth: false`): connect with the private half of `ssh_public_key`.
+- Confirm the created user matches `vm_user`.
 - Verify SSH port access on the network.
 
 ---

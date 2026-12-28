@@ -54,9 +54,10 @@ resource "xenorchestra_vm" "devvm" {
 
   # Inject rendered cloud-init configuration
   cloud_config = templatefile("${path.module}/cloudinit.yaml.tpl", {
-    hostname      = format("%s-%02d", var.hostname, count.index + 1)    # Set VM hostname
-    username      = var.vm_user                                         # Default user to create
-    password_hash = var.user_password_hash                              # Securely hashed password (SHA-512 recommended)
+    hostname       = format("%s-%02d", var.hostname, count.index + 1)    # Set VM hostname
+    username       = var.vm_user                                         # Default user to create
+    password_hash  = var.user_password_hash                              # Securely hashed password (SHA-512 recommended)
+    ssh_public_key = var.ssh_public_key                                  # Key-only SSH login
   })
 
   hvm_boot_firmware = "uefi"    # Enable UEFI boot (recommended for modern distros)

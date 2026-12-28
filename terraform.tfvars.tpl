@@ -11,6 +11,9 @@ xo_token = "INSERT_YOUR_XO_API_TOKEN_HERE"
 # $ openssl passwd -6
 user_password_hash = "INSERT_YOUR_SHA512_PASSWORD_HASH_HERE"
 
+# SSH public key for the VM user (SSH accepts keys only)
+ssh_public_key = "INSERT_YOUR_SSH_PUBLIC_KEY"
+
 # Xen Orchestra (XO) web socket
 xo_url = "INSERT_YOUR_XO_WEB_SOCKET"
 

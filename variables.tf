@@ -24,6 +24,13 @@ variable "user_password_hash" {
   sensitive   = true
 }
 
+# Public key installed for the VM user; SSH accepts keys only
+# Example: the contents of ~/.ssh/<host>.key.pub
+variable "ssh_public_key" {
+  description = "SSH public key for the VM user (password SSH login is disabled)"
+  type        = string
+}
+
 # Web socket for Xen Orchestra server
 variable "xo_url" {
   description = "WebSocket URL for the Xen Orchestra API (e.g. ws://xo.local)"

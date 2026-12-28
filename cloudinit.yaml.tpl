@@ -10,6 +10,7 @@
 #   - ${hostname}: The hostname and FQDN of the VM
 #   - ${username}: The name of the user to create
 #   - ${password_hash}: The hashed password for the user (SHA-512)
+#   - ${ssh_public_key}: The public key the user logs in with over SSH
 #
 # Author: Juan Garcia (arpatek)
 # Created: 2025-06-12
@@ -25,17 +26,19 @@ hostname: ${hostname}     # Sets the short hostname
 fqdn: ${hostname}         # Sets the full hostname (e.g., hostname.local)
 manage_etc_hosts: true    # Ensures /etc/hosts is updated with hostname
 
-# Define a user with sudo privileges and shell access
+# Define a user with sudo privileges and shell access.
+# Membership in `sudo` grants sudo with the user's password; no NOPASSWD rule.
 users:
   - name: ${username}
     groups: sudo
     shell: /bin/bash
-    sudo: ALL=(ALL) NOPASSWD:ALL
     lock_passwd: false
-    passwd: "${password_hash}"    # SHA-512 password hash generated via openssl
+    passwd: "${password_hash}"    # SHA-512 password hash, used by sudo and the console
+    ssh_authorized_keys:
+      - ${ssh_public_key}
 
-# Enable SSH password authentication for this user
-ssh_pwauth: true
+# SSH takes keys only; the password works for sudo and the console, never SSH
+ssh_pwauth: false
 disable_root: true    # Disables root login to enforce user use
 
 # Do not expire the user's password on first login
